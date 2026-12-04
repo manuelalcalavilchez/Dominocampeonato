@@ -1,0 +1,311 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Public championship profile and progressive rank metrics for a registered player.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "avatarSeed": { "type": "string", "enum": ["olive", "jamon", "cheese", "domino", "crown"] },
+        "championshipPoints": { "type": "integer" },
+        "matchesPlayed": { "type": "integer" },
+        "matchesWon": { "type": "integer" },
+        "pointsDifference": { "type": "integer" },
+        "totalDominoPips": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "avatarSeed",
+        "championshipPoints",
+        "matchesPlayed",
+        "matchesWon",
+        "pointsDifference",
+        "totalDominoPips",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PlayerPrivateInfo": {
+      "title": "PlayerPrivateInfo",
+      "description": "Isolated private mobile credentials and email PII accessible only by the account owner.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "mobileLabel": { "type": "string", "minLength": 0, "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "mobileLabel", "updatedAt"]
+    },
+    "Championship": {
+      "title": "Championship",
+      "description": "Multi-table domino championship organized under classic scoring rules.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 3, "maxLength": 48 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "tablesCount": { "type": "integer" },
+        "targetScorePerTable": { "type": "integer" },
+        "currentRound": { "type": "integer" },
+        "totalRounds": { "type": "integer" },
+        "status": { "type": "string", "enum": ["open", "in_progress", "finished"] },
+        "participantCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "name",
+        "ownerUid",
+        "ownerName",
+        "tablesCount",
+        "targetScorePerTable",
+        "currentRound",
+        "totalRounds",
+        "status",
+        "participantCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChampionshipEntry": {
+      "title": "ChampionshipEntry",
+      "description": "Registered player participation and classic standings inside a multi-table championship.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "avatarSeed": { "type": "string", "enum": ["olive", "jamon", "cheese", "domino", "crown"] },
+        "tableNumber": { "type": "integer" },
+        "tournamentPoints": { "type": "integer" },
+        "pointsDiff": { "type": "integer" },
+        "matchesPlayed": { "type": "integer" },
+        "matchesWon": { "type": "integer" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "avatarSeed",
+        "tableNumber",
+        "tournamentPoints",
+        "pointsDiff",
+        "matchesPlayed",
+        "matchesWon",
+        "joinedAt",
+        "updatedAt"
+      ]
+    },
+    "ChampionshipTableResult": {
+      "title": "ChampionshipTableResult",
+      "description": "Immutable official result of a single table match inside a championship round.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "championshipId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roundNumber": { "type": "integer" },
+        "tableNumber": { "type": "integer" },
+        "recordedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "usPairLabel": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "themPairLabel": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "usScore": { "type": "integer" },
+        "themScore": { "type": "integer" },
+        "winnerTeam": { "type": "string", "enum": ["us", "them"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "championshipId",
+        "roundNumber",
+        "tableNumber",
+        "recordedByUid",
+        "usPairLabel",
+        "themPairLabel",
+        "usScore",
+        "themScore",
+        "winnerTeam",
+        "createdAt"
+      ]
+    },
+    "Challenge": {
+      "title": "Challenge",
+      "description": "Direct challenge between two registered players waiting for acceptance before a synchronous match.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "challengerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "challengerName": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "challengerAvatar": { "type": "string", "enum": ["olive", "jamon", "cheese", "domino", "crown"] },
+        "challengerPoints": { "type": "integer" },
+        "targetUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetName": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "targetAvatar": { "type": "string", "enum": ["olive", "jamon", "cheese", "domino", "crown"] },
+        "targetPoints": { "type": "integer" },
+        "targetScore": { "type": "integer" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined", "cancelled", "finished"] },
+        "liveMatchId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "challengerUid",
+        "challengerName",
+        "challengerAvatar",
+        "challengerPoints",
+        "targetUid",
+        "targetName",
+        "targetAvatar",
+        "targetPoints",
+        "targetScore",
+        "status",
+        "liveMatchId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LiveMatch": {
+      "title": "LiveMatch",
+      "description": "Synchronous real-time 2v2 domino match played in one sitting with turn clock.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "challengeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "challengerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "challengerName": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "targetUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetName": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "targetScore": { "type": "integer" },
+        "roundNumber": { "type": "integer" },
+        "usScore": { "type": "integer" },
+        "themScore": { "type": "integer" },
+        "currentTurn": { "type": "string", "enum": ["south", "east", "north", "west"] },
+        "consecutivePasses": { "type": "integer" },
+        "requireDoubleSix": { "type": "boolean" },
+        "turnDeadlineMs": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "round_pause", "finished", "abandoned"] },
+        "winnerTeam": { "type": "string", "enum": ["", "us", "them"] },
+        "lastActionText": { "type": "string", "maxLength": 120 },
+        "lastPlayedTileId": { "type": "string", "maxLength": 16 },
+        "chain": { "type": "array" },
+        "hands": { "type": "object" },
+        "roundsSummary": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "challengeId",
+        "challengerUid",
+        "challengerName",
+        "targetUid",
+        "targetName",
+        "targetScore",
+        "roundNumber",
+        "usScore",
+        "themScore",
+        "currentTurn",
+        "consecutivePasses",
+        "requireDoubleSix",
+        "turnDeadlineMs",
+        "status",
+        "winnerTeam",
+        "lastActionText",
+        "lastPlayedTileId",
+        "chain",
+        "hands",
+        "roundsSummary",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Delegated administrator record managed by the primary administrator.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "grantedBy", "createdAt"]
+    },
+    "SuspendedPlayer": {
+      "title": "SuspendedPlayer",
+      "description": "Players temporarily suspended by the primary administrator from official tournaments and challenges.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "reason": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "suspendedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "reason", "suspendedByUid", "createdAt"]
+    },
+    "AdminActionLog": {
+      "title": "AdminActionLog",
+      "description": "Immutable audit log of actions performed by the primary administrator.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "adminEmail": { "type": "string", "maxLength": 120 },
+        "actionType": { "type": "string", "maxLength": 48 },
+        "summary": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "adminUid", "adminEmail", "actionType", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/players/{playerId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Public championship profiles and ranking scores without PII."
+    },
+    "/playersPrivate/{playerId}": {
+      "schema": { "$ref": "#/entities/PlayerPrivateInfo" },
+      "description": "Private mobile credentials and email isolated per user."
+    },
+    "/championships/{championshipId}": {
+      "schema": { "$ref": "#/entities/Championship" },
+      "description": "Multi-table domino championships."
+    },
+    "/championships/{championshipId}/entries/{entryId}": {
+      "schema": { "$ref": "#/entities/ChampionshipEntry" },
+      "description": "Registered participants and tournament standings per championship."
+    },
+    "/championships/{championshipId}/tableResults/{resultId}": {
+      "schema": { "$ref": "#/entities/ChampionshipTableResult" },
+      "description": "Official match results for each table in a championship."
+    },
+    "/challenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/Challenge" },
+      "description": "Pending and accepted challenges between registered players."
+    },
+    "/liveMatches/{matchId}": {
+      "schema": { "$ref": "#/entities/LiveMatch" },
+      "description": "Real-time synchronous matches played in a single sitting."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Delegated administrators managed by the primary administrator."
+    },
+    "/suspendedPlayers/{playerId}": {
+      "schema": { "$ref": "#/entities/SuspendedPlayer" },
+      "description": "Suspended player flags enforced by the primary administrator."
+    },
+    "/adminActions/{actionId}": {
+      "schema": { "$ref": "#/entities/AdminActionLog" },
+      "description": "Immutable administrative audit log."
+    }
+  }
+}

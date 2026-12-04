@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+
+  --color-light-primary: #C81E1E;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #991B1B;
+  --color-light-on-primary-container: #FFFFFF;
+  --color-light-secondary: #111111;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FEF08A;
+  --color-light-on-secondary-container: #111111;
+  --color-light-tertiary: #EAB308;
+  --color-light-on-tertiary: #111111;
+  --color-light-tertiary-container: #FACC15;
+  --color-light-on-tertiary-container: #111111;
+  --color-light-error: #B91C1C;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FEE2E2;
+  --color-light-on-error-container: #7F1D1D;
+  --color-light-background: #F3F4F6;
+  --color-light-on-background: #111111;
+  --color-light-surface: #F3F4F6;
+  --color-light-surface-dim: #D1D5DB;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F9FAFB;
+  --color-light-surface-container: #E5E7EB;
+  --color-light-surface-container-high: #D1D5DB;
+  --color-light-surface-container-highest: #C0C5CE;
+  --color-light-on-surface: #111111;
+  --color-light-surface-variant: #FEF08A;
+  --color-light-on-surface-variant: #374151;
+  --color-light-outline: #6B7280;
+  --color-light-outline-variant: #C0C5CE;
+  --color-light-inverse-surface: #111111;
+  --color-light-inverse-on-surface: #FFFFFF;
+  --color-light-inverse-primary: #FACC15;
+
+  --color-dark-primary: #F87171;
+  --color-dark-on-primary: #111111;
+  --color-dark-primary-container: #C81E1E;
+  --color-dark-on-primary-container: #FFFFFF;
+  --color-dark-secondary: #FACC15;
+  --color-dark-on-secondary: #111111;
+  --color-dark-secondary-container: #374151;
+  --color-dark-on-secondary-container: #FACC15;
+  --color-dark-tertiary: #E5E7EB;
+  --color-dark-on-tertiary: #111111;
+  --color-dark-tertiary-container: #4B5563;
+  --color-dark-on-tertiary-container: #FFFFFF;
+  --color-dark-error: #FCA5A5;
+  --color-dark-on-error: #111111;
+  --color-dark-error-container: #7F1D1D;
+  --color-dark-on-error-container: #FEE2E2;
+  --color-dark-background: #111111;
+  --color-dark-on-background: #FFFFFF;
+  --color-dark-surface: #111111;
+  --color-dark-surface-dim: #111111;
+  --color-dark-surface-bright: #262626;
+  --color-dark-surface-container-lowest: #0A0A0A;
+  --color-dark-surface-container-low: #1A1A1A;
+  --color-dark-surface-container: #242424;
+  --color-dark-surface-container-high: #2E2E2E;
+  --color-dark-surface-container-highest: #3A3A3A;
+  --color-dark-on-surface: #FFFFFF;
+  --color-dark-surface-variant: #374151;
+  --color-dark-on-surface-variant: #E5E7EB;
+  --color-dark-outline: #9CA3AF;
+  --color-dark-outline-variant: #4B5563;
+  --color-dark-inverse-surface: #FFFFFF;
+  --color-dark-inverse-on-surface: #111111;
+  --color-dark-inverse-primary: #C81E1E;
+
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-title: "Atkinson Hyperlegible", sans-serif;
+  --font-body: "Atkinson Hyperlegible", sans-serif;
+  --font-label: "Atkinson Hyperlegible", sans-serif;
+  --font-mono: "Reddit Mono", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 40px;
+  --spacing-page-margin: 16px;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

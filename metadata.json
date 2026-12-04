@@ -1,0 +1,6 @@
+{
+  "name": "Dobla — Dominó 2 vs 2",
+  "description": "Juego de dominó por parejas 2 vs 2 con mesa interactiva, pizarra de puntuación, resumen por rondas y revancha.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
